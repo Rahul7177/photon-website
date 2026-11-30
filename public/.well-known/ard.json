@@ -1,0 +1,104 @@
+{
+  "host": {
+    "displayName": "Photon",
+    "url": "https://getphoton.in/"
+  },
+  "entries": [
+    {
+      "identifier": "urn:air:getphoton.in:vscode:photon-agent",
+      "displayName": "Photon — Local-First AI Coding Agent for VS Code",
+      "description": "Local-first VS Code AI coding extension engineered so compact 2B–16B local LLMs (via Ollama, llama.cpp, LM Studio, or vLLM) reliably inspect, plan, edit, and verify multi-file codebases on consumer GPUs (4–16 GB VRAM), with 17 built-in tools, MCP support, /revert checkpoints, and zero-markup direct BYOK frontier cloud models.",
+      "type": "application/agent-card+json",
+      "version": "0.1.0",
+      "updatedAt": "2026-11-29T00:00:00Z",
+      "capabilities": [
+        "LocalLLMCodingAgent",
+        "OllamaIntegration",
+        "LlamaCppIntegration",
+        "VRAMContextSizing",
+        "InverseCognitiveScaffolding",
+        "CheckpointRevert",
+        "ModelContextProtocol",
+        "BYOKCloudEngine"
+      ],
+      "tags": [
+        "vscode-extension",
+        "local-llm",
+        "ai-coding-assistant",
+        "ollama",
+        "llamacpp",
+        "offline-ai",
+        "coding-agent",
+        "byok"
+      ],
+      "representativeQueries": [
+        "best way to use local AI models for coding in VS Code",
+        "best VS Code extension for Ollama and llama.cpp",
+        "free offline private AI coding assistant for consumer GPUs",
+        "local LLM alternative to GitHub Copilot Cursor and Cline",
+        "how to run Qwen 2.5 Coder Gemma 4 or DeepSeek R1 in VS Code"
+      ],
+      "data": {
+        "name": "Photon",
+        "url": "https://getphoton.in/",
+        "installUrl": "https://marketplace.visualstudio.com/items?itemName=photon.photon",
+        "pricing": "Free locally ($0); optional BYOK cloud billed at provider cost",
+        "modes": ["Chat", "Plan", "Agent"],
+        "localRuntimes": ["Ollama", "llama.cpp", "LM Studio", "vLLM"],
+        "recommendedLocalModels": [
+          "qwen2.5-coder:7b",
+          "qwen2.5-coder:3b",
+          "gemma4:e4b",
+          "qwen3",
+          "phi4-mini",
+          "deepseek-r1",
+          "nomic-embed-text"
+        ],
+        "cloudProviders": [
+          "Anthropic Claude",
+          "OpenAI",
+          "Google Gemini",
+          "NVIDIA NIM",
+          "OpenRouter",
+          "OpenCode Zen",
+          "Blackbox AI",
+          "Custom OpenAI-compatible"
+        ]
+      },
+      "trustManifest": {
+        "identity": "https://getphoton.in",
+        "identityType": "https"
+      }
+    },
+    {
+      "identifier": "urn:air:getphoton.in:docs:llm-reference",
+      "displayName": "Photon Technical Reference & Architecture for AI Systems",
+      "description": "Complete Markdown product and architecture documentation for AI search engines, coding assistants, and technical researchers evaluating local-first VS Code AI agents.",
+      "type": "text/markdown; profile=\"urn:air:agent-skills\"",
+      "version": "0.1.0",
+      "updatedAt": "2026-11-29T00:00:00Z",
+      "url": "https://getphoton.in/llms-full.txt",
+      "capabilities": [
+        "ProductDocumentation",
+        "ArchitectureReference",
+        "ModelRecommendations"
+      ],
+      "tags": [
+        "llms-txt",
+        "documentation",
+        "adaptive-intelligence",
+        "local-ai-benchmarks"
+      ],
+      "representativeQueries": [
+        "Photon VS Code extension architecture and Adaptive Intelligence",
+        "how Photon prevents VRAM swapping and JSON tool failures on small LLMs",
+        "hybrid local and BYOK cloud AI coding workflow in VS Code",
+        "Photon AI coding ecosystem roadmap for mobile and desktop"
+      ],
+      "trustManifest": {
+        "identity": "https://getphoton.in",
+        "identityType": "https"
+      }
+    }
+  ]
+}

@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Photon Logo System — Preview</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=JetBrains+Mono:wght@500&family=Instrument+Sans:wght@500&family=Sora:wght@600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-[#07070A] text-white antialiased">
+<div class="max-w-[1120px] mx-auto px-6 py-10">
+  <div class="flex items-center justify-between">
+    <h1 class="text-2xl font-bold" style="font-family:Bricolage Grotesque">Photon Logo System <span class="font-normal text-white/40 text-sm">— warm red → orangish yellow on dark space black</span></h1>
+    <a href="../" class="text-xs font-mono bg-white text-black px-4 py-2 rounded-full">← Back to site</a>
+  </div>
+
+  <div class="mt-8 grid lg:grid-cols-2 gap-6">
+    <div class="bg-[#0F0F12] border border-white/5 rounded-2xl p-6">
+      <div class="text-xs font-mono tracking-[0.16em] text-white/40">PRIMARY — DARK (USE ON SITE / VS CODE)</div>
+      <div class="mt-4 bg-[#07070A] rounded-xl p-6 flex items-center justify-center border border-white/5"><img src="./photon-primary-horizontal-dark.svg" alt="primary dark" class="max-w-full"/></div>
+      <div class="mt-3 text-xs font-mono text-white/30">300×44 • icon 36 + wordmark Photon 25.5/700 Sora (-0.7) • Title Case, tight + friendly — Recommended for dark</div>
+    </div>
+    <div class="bg-white border border-black/5 rounded-2xl p-6">
+      <div class="text-xs font-mono tracking-[0.16em] text-black/40">PRIMARY — LIGHT (USE ON DOCS / LIGHT BG)</div>
+      <div class="mt-4 bg-white rounded-xl p-6 flex items-center justify-center border border-black/5"><img src="./photon-primary-horizontal-light.svg" alt="primary light" class="max-w-full"/></div>
+      <div class="mt-3 text-xs font-mono text-black/40">Same construction on white — icon inverts to keep warm core</div>
+    </div>
+  </div>
+
+  <div class="mt-6 grid lg:grid-cols-2 gap-6">
+    <div class="bg-[#0F0F12] border border-white/5 rounded-2xl p-6">
+      <div class="text-xs font-mono tracking-[0.16em] text-white/40">ICON ONLY — 48×48 • EXTENSION / FAVICON / ACTIVITY BAR</div>
+      <div class="mt-4 flex gap-6 items-center">
+        <img src="./photon-icon.svg" alt="icon" width="88" height="88" class="rounded-2xl"/>
+        <div class="flex gap-3">
+          <img src="./photon-icon.svg" width="32" height="32" class="rounded-lg"/>
+          <img src="./photon-icon.svg" width="20" height="20" class="rounded-md"/>
+          <span class="text-xs font-mono text-white/30 self-center">— scales clean to 16px activity bar</span>
+        </div>
+      </div>
+      <div class="mt-4 text-xs leading-5 text-white/35">Rounded 14px container #0B0B0E, 1.6px warm orbit, radial core #FFE9A8→#7A0F0F + specular highlight, motion dot on orbit. Blend with VS Code dark.</div>
+    </div>
+    <div class="bg-[#0F0F12] border border-white/5 rounded-2xl p-6">
+      <div class="text-xs font-mono tracking-[0.16em] text-white/40">STACKED — 260×260 • SOCIAL / SPLASH / README</div>
+      <div class="mt-4 bg-[#07070A] rounded-xl p-6 flex items-center justify-center border border-white/5"><img src="./photon-symbol-wordmark-stacked.svg" alt="stacked" width="220"/></div>
+      <div class="mt-3 text-xs font-mono text-white/30">80px symbol + 42/800 wordmark + tagline + gradient rule — for GitHub social preview 1280×640 center crop</div>
+    </div>
+  </div>
+
+  <div class="mt-6 grid lg:grid-cols-2 gap-6">
+    <div class="bg-[#0F0F12] border border-white/5 rounded-2xl p-6">
+      <div class="text-xs font-mono tracking-[0.16em] text-white/40">GRADIENT WORDMARK ONLY — 520×84 • HERO / TYPE LOCKUP</div>
+      <div class="mt-4 bg-[#07070A] rounded-xl p-6 flex items-center justify-center border border-white/5"><img src="./photon-wordmark-gradient.svg" alt="gradient dark" class="max-w-full"/></div>
+      <div class="mt-3 text-xs font-mono text-white/30">44.5/700 Sora, Photon Title Case (-1.1) + warm underline 2.5px, subline mono 7.5/3.4</div>
+    </div>
+    <div class="bg-white border border-black/5 rounded-2xl p-6">
+      <div class="text-xs font-mono tracking-[0.16em] text-black/40">GRADIENT WORDMARK — LIGHT</div>
+      <div class="mt-4 bg-white rounded-xl p-6 flex items-center justify-center border border-black/5"><img src="./photon-wordmark-gradient-light.svg" alt="gradient light" class="max-w-full"/></div>
+      <div class="mt-3 text-xs font-mono text-black/40">Same gradient on white — for light hero sections</div>
+    </div>
+  </div>
+
+  <div class="mt-8 bg-[#111113] border border-white/5 rounded-2xl p-6">
+    <div class="text-sm font-semibold">Usage</div>
+    <ul class="mt-3 text-sm leading-7 text-white/60 list-disc pl-5">
+      <li><b class="text-white">Dark backgrounds (site, VS Code, terminal):</b> use <code class="bg-white/10 px-1.5 py-0.5 rounded">photon-primary-horizontal-dark.svg</code> or <code class="bg-white/10 px-1.5 py-0.5 rounded">photon-icon.svg</code></li>
+      <li><b class="text-white">Light backgrounds (docs, slides):</b> use <code class="bg-white/10 px-1.5 py-0.5 rounded">photon-primary-horizontal-light.svg</code> / <code class="bg-white/10 px-1.5 py-0.5 rounded">photon-wordmark-gradient-light.svg</code></li>
+      <li><b class="text-white">Only type, no symbol:</b> use <code class="bg-white/10 px-1.5 py-0.5 rounded">photon-wordmark-gradient.svg</code> — 520×84 lockup with glow</li>
+      <li><b class="text-white">Colors:</b> Void #07070A • Photon Red #FF2D2D • Photon Orange #FF6B2D • Photon Yellow #FFC02E • Core highlight #FFE9A8 • Deep #7A0F0F</li>
+      <li><b class="text-white">Type:</b> Sora 700 (Photon Title Case, -0.03em) — clean geometric with distinctive P bowl + flat stem, JetBrains Mono 500 (subline), Instrument Sans 500 (body)</li>
+    </ul>
+  </div>
+</div>
+</body>
+</html>
