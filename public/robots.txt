@@ -1,5 +1,5 @@
 # Photon (https://getphoton.in) — Search Engine & AI Crawler Policy
-# Local-first AI coding assistant & agentic VS Code extension for Ollama, llama.cpp, and BYOK cloud models.
+# IDE-agnostic, local-first AI coding assistant for Ollama, llama.cpp, and BYOK cloud models across Cursor, Antigravity, VS Code, Windsurf, and VSCodium.
 
 User-agent: *
 Allow: /
@@ -48,6 +48,9 @@ Allow: /
 User-agent: Perplexity-User
 Allow: /
 
+User-agent: MistralAI-User
+Allow: /
+
 User-agent: Applebot-Extended
 Allow: /
 
@@ -74,6 +77,7 @@ Allow: /
 
 Sitemap: https://getphoton.in/sitemap.xml
 # AI / LLM structured product documentation & Agentic Resource Discovery:
+# https://getphoton.in/docs/
 # https://getphoton.in/llms.txt
 # https://getphoton.in/llms-full.txt
 # https://getphoton.in/.well-known/ard.json

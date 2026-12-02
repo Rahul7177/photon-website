@@ -1,4 +1,8 @@
+import { resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'vite';
+
+const __dirname = fileURLToPath(new URL('.', import.meta.url));
 
 // Keep compiled CSS inline in <head> on production builds for zero render-blocking CSS round-trips
 function inlineCssPlugin() {
@@ -38,5 +42,11 @@ export default defineConfig({
     cssMinify: true,
     minify: 'esbuild',
     assetsInlineLimit: 4096,
+    rollupOptions: {
+      input: {
+        main: resolve(__dirname, 'index.html'),
+        docs: resolve(__dirname, 'docs/index.html'),
+      },
+    },
   },
 });

@@ -1,7 +1,7 @@
 {
-  "name": "Photon — Local-First AI Coding Assistant for VS Code",
+  "name": "Photon — Local-First AI Coding Assistant",
   "short_name": "Photon",
-  "description": "Local-first agentic coding extension for VS Code engineered for 2B–16B local LLMs (Ollama & llama.cpp) with direct BYOK frontier cloud models.",
+  "description": "IDE-agnostic, local-first AI coding assistant engineered for 2B–16B local LLMs (Ollama & llama.cpp) and BYOK cloud across Cursor, Antigravity, VS Code, Windsurf & VSCodium.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#07070A",

@@ -1,0 +1,462 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Photon Documentation — IDE Setup, Adaptive Intelligence &amp; Tools</title>
+<meta name="description" content="Official Photon technical documentation: install in Cursor, Antigravity, VS Code, Windsurf, or VSCodium, configure Ollama &amp; llama.cpp, explore 17 tools, MCP, and security."/>
+<meta name="author" content="Rahul Raj"/>
+<meta name="application-name" content="Photon"/>
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"/>
+
+<link rel="canonical" href="https://getphoton.in/docs/"/>
+<link rel="manifest" href="/site.webmanifest"/>
+<link rel="ard" href="/.well-known/ard.json"/>
+<link rel="alternate" type="text/plain" title="Photon Summary for AI Assistants (llms.txt)" href="https://getphoton.in/llms.txt"/>
+<link rel="alternate" type="text/plain" title="Photon Complete Technical Reference for AI Systems (llms-full.txt)" href="https://getphoton.in/llms-full.txt"/>
+
+<meta property="og:type" content="article"/>
+<meta property="og:site_name" content="Photon"/>
+<meta property="og:locale" content="en_US"/>
+<meta property="og:url" content="https://getphoton.in/docs/"/>
+<meta property="og:title" content="Photon Documentation — Multi-IDE Setup, Local LLMs &amp; Architecture"/>
+<meta property="og:description" content="Complete technical guide to Photon: multi-IDE installation, VRAM &amp; KV-cache sizing, Photon-Block protocol, 17 built-in tools, MCP trust, and BYOK cloud."/>
+<meta property="og:image" content="https://getphoton.in/logos/brand/og-image-with-text.png"/>
+<meta property="og:image:width" content="1200"/>
+<meta property="og:image:height" content="630"/>
+<meta property="og:image:alt" content="Photon Technical Documentation — Local-First AI Coding Assistant"/>
+
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:title" content="Photon Documentation — Multi-IDE Setup, Local LLMs &amp; Architecture"/>
+<meta name="twitter:description" content="Install Photon in Cursor, Antigravity, VS Code, Windsurf, or VSCodium and configure local LLMs via Ollama and llama.cpp."/>
+<meta name="twitter:image" content="https://getphoton.in/logos/brand/og-image-with-text.png"/>
+
+<link rel="icon" type="image/svg+xml" sizes="any" href="/logos/brand/photon-icon-gradient.svg?v=2"/>
+<link rel="icon" type="image/png" sizes="64x64" href="/logos/brand/favicon-64.png?v=2"/>
+<link rel="icon" type="image/png" sizes="32x32" href="/logos/brand/favicon-32.png?v=2"/>
+<link rel="icon" type="image/png" sizes="16x16" href="/logos/brand/favicon-16.png?v=2"/>
+<link rel="icon" type="image/x-icon" href="/favicon.ico?v=2"/>
+<link rel="apple-touch-icon" sizes="192x192" href="/logos/brand/photon-icon-dark-192.png?v=2"/>
+<link rel="apple-touch-icon" sizes="512x512" href="/logos/brand/photon-icon-dark-512.png?v=2"/>
+<meta name="theme-color" content="#07070A"/>
+
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Manrope:wght@800&display=swap"/>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Manrope:wght@800&display=swap" media="print" onload="this.media='all'"/>
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Manrope:wght@800&display=swap"/></noscript>
+
+<style id="tw-styles">*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.19 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:Instrument Sans,Instrument Fallback,system-ui,sans-serif;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:JetBrains Mono,ui-monospace,SFMono-Regular,Consolas,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.pointer-events-none{pointer-events:none}.pointer-events-auto{pointer-events:auto}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.-inset-6{inset:-1.5rem}.inset-0{inset:0}.inset-x-0{left:0;right:0}.-right-16{right:-4rem}.-top-16{top:-4rem}.-top-20{top:-5rem}.left-0{left:0}.left-1{left:.25rem}.left-1\/2{left:50%}.left-\[-140px\]{left:-140px}.left-\[-96px\]{left:-96px}.left-\[38\%\]{left:38%}.left-\[7\%\]{left:7%}.right-0{right:0}.right-\[-110px\]{right:-110px}.right-\[10\%\]{right:10%}.top-0{top:0}.top-5{top:1.25rem}.top-\[-160px\]{top:-160px}.top-\[-180px\]{top:-180px}.top-\[-60px\]{top:-60px}.top-\[160px\]{top:160px}.top-\[180px\]{top:180px}.top-\[240px\]{top:240px}.top-\[72px\]{top:72px}.-z-10{z-index:-10}.z-50{z-index:50}.mx-auto{margin-left:auto;margin-right:auto}.mb-3{margin-bottom:.75rem}.mb-5{margin-bottom:1.25rem}.ml-auto{margin-left:auto}.mt-0{margin-top:0}.mt-0\.5{margin-top:.125rem}.mt-1{margin-top:.25rem}.mt-1\.5{margin-top:.375rem}.mt-12{margin-top:3rem}.mt-2{margin-top:.5rem}.mt-3{margin-top:.75rem}.mt-4{margin-top:1rem}.mt-5{margin-top:1.25rem}.mt-6{margin-top:1.5rem}.mt-7{margin-top:1.75rem}.mt-8{margin-top:2rem}.block{display:block}.inline-block{display:inline-block}.flex{display:flex}.inline-flex{display:inline-flex}.table{display:table}.grid{display:grid}.contents{display:contents}.hidden{display:none}.h-1{height:.25rem}.h-1\.5{height:.375rem}.h-10{height:2.5rem}.h-3{height:.75rem}.h-5{height:1.25rem}.h-64{height:16rem}.h-7{height:1.75rem}.h-8{height:2rem}.h-\[2px\]{height:2px}.h-\[420px\]{height:420px}.h-\[500px\]{height:500px}.h-\[520px\]{height:520px}.h-\[760px\]{height:760px}.h-full{height:100%}.w-1{width:.25rem}.w-1\.5{width:.375rem}.w-10{width:2.5rem}.w-3{width:.75rem}.w-5{width:1.25rem}.w-64{width:16rem}.w-7{width:1.75rem}.w-8{width:2rem}.w-\[2px\]{width:2px}.w-\[500px\]{width:500px}.w-\[62\%\]{width:62%}.w-\[900px\]{width:900px}.w-full{width:100%}.w-px{width:1px}.min-w-0{min-width:0}.max-w-\[1120px\]{max-width:1120px}.max-w-\[540px\]{max-width:540px}.max-w-\[580px\]{max-width:580px}.max-w-\[620px\]{max-width:620px}.max-w-\[720px\]{max-width:720px}.max-w-\[760px\]{max-width:760px}.max-w-\[780px\]{max-width:780px}.max-w-\[82\%\]{max-width:82%}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.border-collapse{border-collapse:collapse}.-translate-x-1{--tw-translate-x:-0.25rem}.-translate-x-1,.-translate-x-1\/2{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.-translate-x-1\/2{--tw-translate-x:-50%}.transform{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}@keyframes pulse{50%{opacity:.5}}.animate-pulse{animation:pulse 2s cubic-bezier(.4,0,.6,1) infinite}.cursor-pointer{cursor:pointer}.list-none{list-style-type:none}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.place-items-center{place-items:center}.items-end{align-items:flex-end}.items-center{align-items:center}.items-stretch{align-items:stretch}.justify-end{justify-content:flex-end}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-0{gap:0}.gap-0\.5{gap:.125rem}.gap-1{gap:.25rem}.gap-1\.5{gap:.375rem}.gap-10{gap:2.5rem}.gap-2{gap:.5rem}.gap-2\.5{gap:.625rem}.gap-3{gap:.75rem}.gap-4{gap:1rem}.gap-5{gap:1.25rem}.gap-6{gap:1.5rem}.gap-8{gap:2rem}.gap-x-2{-moz-column-gap:.5rem;column-gap:.5rem}.gap-x-3{-moz-column-gap:.75rem;column-gap:.75rem}.gap-x-4{-moz-column-gap:1rem;column-gap:1rem}.gap-x-6{-moz-column-gap:1.5rem;column-gap:1.5rem}.gap-y-1{row-gap:.25rem}.gap-y-2{row-gap:.5rem}.space-y-12>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(3rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(3rem*var(--tw-space-y-reverse))}.space-y-2>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.5rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.5rem*var(--tw-space-y-reverse))}.space-y-2\.5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.625rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.625rem*var(--tw-space-y-reverse))}.space-y-3>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.75rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.75rem*var(--tw-space-y-reverse))}.space-y-3\.5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.875rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.875rem*var(--tw-space-y-reverse))}.divide-y>:not([hidden])~:not([hidden]){--tw-divide-y-reverse:0;border-top-width:calc(1px*(1 - var(--tw-divide-y-reverse)));border-bottom-width:calc(1px*var(--tw-divide-y-reverse))}.divide-white>:not([hidden])~:not([hidden]){--tw-divide-opacity:1;border-color:rgb(255 255 255/var(--tw-divide-opacity,1))}.divide-white\/5>:not([hidden])~:not([hidden]){border-color:hsla(0,0%,100%,.05)}.self-start{align-self:flex-start}.overflow-hidden{overflow:hidden}.overflow-x-auto{overflow-x:auto}.whitespace-nowrap{white-space:nowrap}.rounded-2xl{border-radius:1rem}.rounded-\[21px\]{border-radius:21px}.rounded-\[22px\]{border-radius:22px}.rounded-\[23px\]{border-radius:23px}.rounded-\[24px\]{border-radius:24px}.rounded-\[27px\]{border-radius:27px}.rounded-\[28px\]{border-radius:28px}.rounded-\[40px\]{border-radius:40px}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:.5rem}.rounded-xl{border-radius:.75rem}.rounded-br-md{border-bottom-right-radius:.375rem}.border{border-width:1px}.border-y{border-top-width:1px}.border-b,.border-y{border-bottom-width:1px}.border-t{border-top-width:1px}.border-white{--tw-border-opacity:1;border-color:rgb(255 255 255/var(--tw-border-opacity,1))}.border-white\/10{border-color:hsla(0,0%,100%,.1)}.border-white\/5,.border-white\/\[0\.05\]{border-color:hsla(0,0%,100%,.05)}.border-white\/\[0\.06\]{border-color:hsla(0,0%,100%,.06)}.bg-\[\#0A0A0E\]{--tw-bg-opacity:1;background-color:rgb(10 10 14/var(--tw-bg-opacity,1))}.bg-amber-400{--tw-bg-opacity:1;background-color:rgb(251 191 36/var(--tw-bg-opacity,1))}.bg-black{--tw-bg-opacity:1;background-color:rgb(0 0 0/var(--tw-bg-opacity,1))}.bg-black\/30{background-color:rgba(0,0,0,.3)}.bg-black\/50{background-color:rgba(0,0,0,.5)}.bg-emerald-400{--tw-bg-opacity:1;background-color:rgb(52 211 153/var(--tw-bg-opacity,1))}.bg-green-500{--tw-bg-opacity:1;background-color:rgb(34 197 94/var(--tw-bg-opacity,1))}.bg-ink{--tw-bg-opacity:1;background-color:rgb(14 14 18/var(--tw-bg-opacity,1))}.bg-red-500{--tw-bg-opacity:1;background-color:rgb(239 68 68/var(--tw-bg-opacity,1))}.bg-void{--tw-bg-opacity:1;background-color:rgb(7 7 10/var(--tw-bg-opacity,1))}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255/var(--tw-bg-opacity,1))}.bg-white\/10{background-color:hsla(0,0%,100%,.1)}.bg-white\/\[0\.015\]{background-color:hsla(0,0%,100%,.015)}.bg-white\/\[0\.02\]{background-color:hsla(0,0%,100%,.02)}.bg-yellow-400{--tw-bg-opacity:1;background-color:rgb(250 204 21/var(--tw-bg-opacity,1))}.p-3{padding:.75rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-6{padding:1.5rem}.p-7{padding:1.75rem}.p-\[1px\],.p-px{padding:1px}.px-2{padding-left:.5rem;padding-right:.5rem}.px-2\.5{padding-left:.625rem;padding-right:.625rem}.px-3{padding-left:.75rem;padding-right:.75rem}.px-3\.5{padding-left:.875rem;padding-right:.875rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}.px-7{padding-left:1.75rem;padding-right:1.75rem}.py-0{padding-top:0;padding-bottom:0}.py-0\.5{padding-top:.125rem;padding-bottom:.125rem}.py-1{padding-top:.25rem;padding-bottom:.25rem}.py-1\.5{padding-top:.375rem;padding-bottom:.375rem}.py-16{padding-top:4rem;padding-bottom:4rem}.py-2{padding-top:.5rem;padding-bottom:.5rem}.py-2\.5{padding-top:.625rem;padding-bottom:.625rem}.py-3{padding-top:.75rem;padding-bottom:.75rem}.py-3\.5{padding-top:.875rem;padding-bottom:.875rem}.py-4{padding-top:1rem;padding-bottom:1rem}.py-5{padding-top:1.25rem;padding-bottom:1.25rem}.py-8{padding-top:2rem;padding-bottom:2rem}.pb-10{padding-bottom:2.5rem}.pb-12{padding-bottom:3rem}.pb-20{padding-bottom:5rem}.pb-3{padding-bottom:.75rem}.pb-4{padding-bottom:1rem}.pl-2{padding-left:.5rem}.pl-3{padding-left:.75rem}.pr-2{padding-right:.5rem}.pr-3{padding-right:.75rem}.pr-4{padding-right:1rem}.pt-16{padding-top:4rem}.pt-24{padding-top:6rem}.pt-28{padding-top:7rem}.pt-3{padding-top:.75rem}.pt-3\.5{padding-top:.875rem}.pt-4{padding-top:1rem}.text-left{text-align:left}.text-center{text-align:center}.font-display{font-family:Bricolage Grotesque,Bricolage Fallback,system-ui,sans-serif}.font-mono{font-family:JetBrains Mono,ui-monospace,SFMono-Regular,Consolas,monospace}.text-2xl{font-size:1.5rem;line-height:2rem}.text-3xl{font-size:1.875rem;line-height:2.25rem}.text-\[11px\]{font-size:11px}.text-\[13px\]{font-size:13px}.text-\[17px\]{font-size:17px}.text-\[26px\]{font-size:26px}.text-\[28px\]{font-size:28px}.text-\[30px\]{font-size:30px}.text-\[32px\]{font-size:32px}.text-\[36px\]{font-size:36px}.text-\[44px\]{font-size:44px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:.75rem;line-height:1rem}.font-bold{font-weight:700}.font-extrabold{font-weight:800}.font-medium{font-weight:500}.font-semibold{font-weight:600}.normal-case{text-transform:none}.leading-5{line-height:1.25rem}.leading-6{line-height:1.5rem}.leading-7{line-height:1.75rem}.leading-\[0\.84\]{line-height:.84}.leading-\[0\.95\]{line-height:.95}.leading-\[0\.98\]{line-height:.98}.leading-none{line-height:1}.leading-tight{line-height:1.25}.tracking-\[-0\.02em\]{letter-spacing:-.02em}.tracking-\[-0\.035em\]{letter-spacing:-.035em}.tracking-\[-0\.03em\]{letter-spacing:-.03em}.tracking-\[-0\.045em\]{letter-spacing:-.045em}.tracking-\[0\.14em\]{letter-spacing:.14em}.tracking-\[0\.16em\]{letter-spacing:.16em}.tracking-normal{letter-spacing:0}.text-amber-300{--tw-text-opacity:1;color:rgb(252 211 77/var(--tw-text-opacity,1))}.text-black{--tw-text-opacity:1;color:rgb(0 0 0/var(--tw-text-opacity,1))}.text-emerald-300{--tw-text-opacity:1;color:rgb(110 231 183/var(--tw-text-opacity,1))}.text-emerald-400{--tw-text-opacity:1;color:rgb(52 211 153/var(--tw-text-opacity,1))}.text-photonicYellow{--tw-text-opacity:1;color:rgb(255 192 46/var(--tw-text-opacity,1))}.text-red-300{--tw-text-opacity:1;color:rgb(252 165 165/var(--tw-text-opacity,1))}.text-red-400{--tw-text-opacity:1;color:rgb(248 113 113/var(--tw-text-opacity,1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.text-white\/60{color:hsla(0,0%,100%,.6)}.text-white\/65{color:hsla(0,0%,100%,.65)}.text-white\/70{color:hsla(0,0%,100%,.7)}.text-white\/75{color:hsla(0,0%,100%,.75)}.text-white\/80{color:hsla(0,0%,100%,.8)}.text-white\/85{color:hsla(0,0%,100%,.85)}.text-white\/90{color:hsla(0,0%,100%,.9)}.text-white\/95{color:hsla(0,0%,100%,.95)}.underline{text-decoration-line:underline}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.opacity-20{opacity:.2}.opacity-30{opacity:.3}.opacity-40{opacity:.4}.opacity-50{opacity:.5}.opacity-75{opacity:.75}.opacity-\[0\.035\]{opacity:.035}.opacity-\[0\.03\]{opacity:.03}.outline{outline-style:solid}.blur-2xl{--tw-blur:blur(40px)}.blur-2xl,.blur-3xl{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.blur-3xl{--tw-blur:blur(64px)}.filter{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.transition{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.duration-300{transition-duration:.3s}.duration-500{transition-duration:.5s}.ease-in-out{transition-timing-function:cubic-bezier(.4,0,.2,1)}.ease-out{transition-timing-function:cubic-bezier(0,0,.2,1)}@font-face{font-family:Bricolage Fallback;src:local("Segoe UI"),local("Arial"),local("Helvetica Neue");size-adjust:103%;ascent-override:94%;descent-override:24%;line-gap-override:0%}@font-face{font-family:Instrument Fallback;src:local("Segoe UI"),local("Arial"),local("Helvetica Neue");size-adjust:100%;ascent-override:97%;descent-override:25%;line-gap-override:0%}*{scroll-behavior:smooth}article[id],section[id]{scroll-margin-top:96px}.ide-tab[aria-selected=true],.ide-tab[aria-selected=true]:hover{background:#fff;color:#000;font-weight:600}.ide-tab[aria-selected=false]:hover{color:#fff}html{scrollbar-width:thin;scrollbar-color:rgba(255,45,45,.4) transparent}body,html{overflow-x:clip}body{background:#07070a;color:#ececf0;font-family:Instrument Sans,Instrument Fallback,system-ui,sans-serif}.glass{background:rgba(20,20,23,.62);backdrop-filter:blur(16px) saturate(1.15);border:1px solid hsla(0,0%,100%,.07)}.glass-strong{background:rgba(22,22,26,.78);backdrop-filter:blur(18px);border:1px solid hsla(0,0%,100%,.08)}.mock-surface{background:linear-gradient(165deg,rgba(26,23,27,.95),rgba(14,14,18,.98));border:1px solid hsla(0,0%,100%,.09);box-shadow:0 24px 64px rgba(0,0,0,.55),inset 0 1px 0 hsla(0,0%,100%,.07);backface-visibility:hidden;transform:translateZ(0)}#mockCard .glass{backdrop-filter:none;background:hsla(0,0%,100%,.045)}.grad-text{background:linear-gradient(92deg,#ff2d2d,#ff6b2d 46%,#ffc02e);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}.hero-orb{background:radial-gradient(ellipse 58% 62% at 50% 38%,rgba(255,65,45,.24) 0,rgba(255,107,45,.14) 42%,transparent 74%)}.grid-dots{background-image:radial-gradient(hsla(0,0%,100%,.11) 1px,transparent 0);background-size:24px 24px}.shine{position:relative;overflow:hidden}.shine:after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 42%,hsla(0,0%,100%,.06) 48%,hsla(0,0%,100%,.1) 50%,hsla(0,0%,100%,.06) 52%,transparent 58%);transform:translateX(-100%);transition:transform .6s cubic-bezier(.16,1,.3,1);pointer-events:none}.shine:hover:after{transform:translateX(100%)}.moving-orb{position:absolute;border-radius:9999px;filter:blur(64px);pointer-events:none;will-change:transform;opacity:.52}.orb-a{width:760px;height:760px;background:radial-gradient(circle at 50% 50%,rgba(255,208,122,.85) 0,rgba(255,138,45,.65) 26%,rgba(255,45,45,.35) 52%,transparent 72%);animation:driftA 18s ease-in-out infinite alternate}.orb-b{width:640px;height:640px;background:radial-gradient(circle at 50% 50%,rgba(255,120,45,.72) 0,rgba(255,59,48,.45) 34%,rgba(255,176,46,.22) 56%,transparent 74%);animation:driftB 22s ease-in-out infinite alternate}.orb-c{width:480px;height:480px;background:radial-gradient(circle at 50% 50%,rgba(255,45,45,.55) 0,rgba(122,15,15,.35) 48%,transparent 72%);animation:driftC 24s ease-in-out infinite alternate}@keyframes driftA{0%{transform:translate3d(-5%,-4%,0) scale(1)}to{transform:translate3d(5%,4%,0) scale(1.06)}}@keyframes driftB{0%{transform:translate3d(4%,-4%,0) scale(1)}to{transform:translate3d(-4%,4%,0) scale(1.05)}}@keyframes driftC{0%{transform:translate3d(-4%,5%,0) scale(.96)}to{transform:translate3d(4%,-5%,0) scale(1.06)}}#spotlight{position:fixed;inset:0;pointer-events:none;z-index:2;opacity:0;transition:opacity .6s;background:radial-gradient(600px circle at var(--mx,50%) var(--my,50%),rgba(255,107,45,.1),rgba(255,45,45,.06) 40%,transparent 70%);mix-blend-mode:screen}body:hover #spotlight{opacity:1}.hero-glide{animation:heroGlide .55s cubic-bezier(.16,1,.3,1) both;animation-delay:var(--d,0ms);will-change:transform}@keyframes heroGlide{0%{transform:translate3d(0,10px,0)}to{transform:translateZ(0)}}[data-reveal]{opacity:0;transform:translateY(18px) scale(.98);transition:opacity .7s cubic-bezier(.16,1,.3,1),transform .7s cubic-bezier(.16,1,.3,1);transition-delay:var(--d,0ms);will-change:transform,opacity}[data-reveal].in{opacity:1;transform:none}.hover-lift{transition:transform .45s cubic-bezier(.22,1,.36,1),box-shadow .45s cubic-bezier(.22,1,.36,1),border-color .45s ease,background .45s ease;will-change:transform}.hover-lift:hover{transform:translateY(-3px);box-shadow:0 16px 48px rgba(0,0,0,.4),0 0 24px rgba(255,45,45,.08);border-color:rgba(255,107,45,.18)}.hover-lift:hover .card-glow{opacity:1}.card-glow{position:absolute;inset:-1px;border-radius:inherit;padding:1px;background:linear-gradient(135deg,rgba(255,45,45,.5),rgba(255,192,46,.35));opacity:0;transition:opacity .35s;pointer-events:none;-webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask-composite:exclude}.tilt{position:relative;isolation:isolate}.magnetic{transition:transform .2s cubic-bezier(.16,1,.3,1);will-change:transform}.grain{position:absolute;inset:0;pointer-events:none;opacity:.025;background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Cfilter id='a'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='4' type='fractalNoise'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23a)'/%3E%3C/svg%3E")}.grad-shimmer{animation:gradPulse 6s ease-in-out infinite}@keyframes gradPulse{0%,to{filter:brightness(1) saturate(1)}50%{filter:brightness(1.06) saturate(1.1)}}#siteHeader{transition:top .45s cubic-bezier(.16,1,.3,1),padding .45s cubic-bezier(.16,1,.3,1)}#siteHeader.header-scrolled{top:0!important;padding-left:0!important;padding-right:0!important}#mainNav{border-radius:32px;transition:max-width .45s cubic-bezier(.16,1,.3,1),border-radius .45s cubic-bezier(.16,1,.3,1),padding .45s cubic-bezier(.16,1,.3,1),background .45s ease,box-shadow .45s ease,border-color .45s ease}.nav-scrolled{max-width:100vw!important;border-radius:0!important;padding-left:clamp(16px,4vw,48px)!important;padding-right:clamp(16px,4vw,48px)!important;border-color:transparent transparent hsla(0,0%,100%,.08)!important;backdrop-filter:blur(20px) saturate(1.3);background:rgba(14,14,18,.86)!important;box-shadow:0 10px 40px rgba(0,0,0,.5)}#progress{position:fixed;top:0;left:0;height:2px;background:linear-gradient(90deg,#ff2d2d,#ffc02e);width:0;z-index:100;transition:width .1s linear}.skip-link{position:absolute;top:-100%;left:16px;z-index:200;background:#fff;color:#000;padding:8px 16px;border-radius:8px;font-weight:600;font-size:13px;text-decoration:none;transition:top .2s}.skip-link:focus{top:16px}#mobileMenuBtn{display:none}@media (max-width:767px){#mobileMenuBtn{display:flex}#navLinks{display:none!important}#navCta span:first-child{font-size:0;width:0;overflow:hidden}#navCta{padding:10px!important;gap:0!important}#navCta .w-5{margin:0}}#mobileMenu{display:none;position:fixed;top:0;left:0;right:0;bottom:0;z-index:99;background:rgba(7,7,10,.96);backdrop-filter:blur(20px);flex-direction:column;align-items:center;justify-content:center;gap:12px}#mobileMenu.open{display:flex}#mobileMenu a{color:hsla(0,0%,100%,.8);font-size:18px;font-weight:500;padding:12px 32px;border-radius:12px;transition:background .2s,color .2s;text-decoration:none}#mobileMenu a:hover,#mobileMenu button{background:hsla(0,0%,100%,.06);color:#fff}#mobileMenu button{position:absolute;top:16px;right:16px;width:44px;height:44px;border-radius:50%;border:1px solid hsla(0,0%,100%,.15);font-size:18px;cursor:pointer;display:grid;place-items:center}@media (prefers-reduced-motion:reduce){*,:after,:before{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}.hero-glide,[data-reveal]{opacity:1!important;transform:none!important}.magnetic,.tilt{transform:none!important}#spotlight{display:none!important}}.selection\:bg-white ::-moz-selection{--tw-bg-opacity:1;background-color:rgb(255 255 255/var(--tw-bg-opacity,1))}.selection\:bg-white ::selection{--tw-bg-opacity:1;background-color:rgb(255 255 255/var(--tw-bg-opacity,1))}.selection\:text-black ::-moz-selection{--tw-text-opacity:1;color:rgb(0 0 0/var(--tw-text-opacity,1))}.selection\:text-black ::selection{--tw-text-opacity:1;color:rgb(0 0 0/var(--tw-text-opacity,1))}.selection\:bg-white::-moz-selection{--tw-bg-opacity:1;background-color:rgb(255 255 255/var(--tw-bg-opacity,1))}.selection\:bg-white::selection{--tw-bg-opacity:1;background-color:rgb(255 255 255/var(--tw-bg-opacity,1))}.selection\:text-black::-moz-selection{--tw-text-opacity:1;color:rgb(0 0 0/var(--tw-text-opacity,1))}.selection\:text-black::selection{--tw-text-opacity:1;color:rgb(0 0 0/var(--tw-text-opacity,1))}.hover\:bg-white\/10:hover{background-color:hsla(0,0%,100%,.1)}.hover\:bg-white\/5:hover{background-color:hsla(0,0%,100%,.05)}.hover\:bg-white\/\[0\.08\]:hover{background-color:hsla(0,0%,100%,.08)}.hover\:bg-zinc-100:hover{--tw-bg-opacity:1;background-color:rgb(244 244 245/var(--tw-bg-opacity,1))}.hover\:text-white:hover{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.hover\:shadow-\[0_8px_32px_rgba\(255\2c 255\2c 255\2c 0\.15\)\]:hover{--tw-shadow:0 8px 32px hsla(0,0%,100%,.15);--tw-shadow-colored:0 8px 32px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.group[open] .group-open\:rotate-45{--tw-rotate:45deg;transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}@media (min-width:640px){.sm\:block{display:block}.sm\:inline{display:inline}.sm\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.sm\:pl-3{padding-left:.75rem}.sm\:pr-3{padding-right:.75rem}.sm\:text-\[46px\]{font-size:46px}.sm\:text-\[56px\]{font-size:56px}}@media (min-width:768px){.md\:flex{display:flex}.md\:hidden{display:none}.md\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.md\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.md\:p-10{padding:2.5rem}.md\:p-5{padding:1.25rem}.md\:p-7{padding:1.75rem}.md\:p-8{padding:2rem}.md\:py-20{padding-bottom:5rem}.md\:pt-20,.md\:py-20{padding-top:5rem}.md\:pt-28{padding-top:7rem}.md\:pt-32{padding-top:8rem}.md\:text-\[32px\]{font-size:32px}.md\:text-\[36px\]{font-size:36px}}@media (min-width:1024px){.lg\:inline{display:inline}.lg\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.lg\:grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}.lg\:grid-cols-\[0\.95fr_1\.05fr\]{grid-template-columns:.95fr 1.05fr}.lg\:grid-cols-\[1\.08fr_0\.92fr\]{grid-template-columns:1.08fr .92fr}.lg\:gap-10{gap:2.5rem}.lg\:text-\[68px\]{font-size:68px}}</style>
+</head>
+<body class="antialiased selection:bg-white selection:text-black">
+<a href="#main" class="skip-link">Skip to content</a>
+<div id="progress" aria-hidden="true"></div>
+<div id="spotlight" aria-hidden="true"></div>
+
+<header id="siteHeader" class="fixed top-5 left-0 right-0 z-50 px-4 pointer-events-none">
+  <nav id="mainNav" class="pointer-events-auto mx-auto max-w-[1120px] glass rounded-full flex items-center justify-between pl-2 pr-2 sm:pl-3 sm:pr-3 py-2 transition-all duration-500" aria-label="Documentation navigation">
+    <div class="flex items-center gap-3">
+      <a href="/" class="flex items-center shrink-0" style="padding-left:6px" aria-label="Photon home">
+        <svg xmlns="http://www.w3.org/2000/svg" width="3510" height="955" viewBox="420 1705 3510 955" style="height:clamp(22px,3.5vw,28px);width:auto;display:block;flex-shrink:0" role="img" aria-label="Photon logo">
+          <defs>
+            <linearGradient id="photon-doc-grad" gradientUnits="userSpaceOnUse" x1="435" y1="2164" x2="1405" y2="2198">
+              <stop offset="0%" stop-color="#FF2D2D"/>
+              <stop offset="46%" stop-color="#FF6B2D"/>
+              <stop offset="100%" stop-color="#FFC02E"/>
+            </linearGradient>
+          </defs>
+          <path d="M 2031.63 1789.76 L 2127.7 1789.75 L 2126.27 2110.01 L 2176.16 2110.01 L 2176.42 2034.63 C 2196.11 2034.05 2215.82 2034.04 2235.5 2034.91 C 2290.01 2037.32 2336.28 2057.75 2368.49 2102.94 C 2384.26 2125.06 2395.9 2157.43 2396.7 2184.5 C 2397 2194.98 2396.64 2205.51 2396.71 2216 C 2396.72 2218.17 2396.71 2232.04 2397.89 2235 C 2398.14 2232.67 2398.41 2230.34 2398.61 2228 C 2399.23 2220.8 2400.36 2213.72 2401.42 2206.57 C 2409.87 2149.19 2445.14 2097.05 2492.92 2064.82 C 2548.97 2027.01 2626.57 2018.71 2690.5 2038.97 C 2698.51 2041.51 2706.17 2045.08 2714.22 2047.52 L 2714.08 2111.92 L 2781.55 2111.49 L 2782.62 2031.91 C 2806.08 2032.25 2829.54 2032.07 2853 2032.11 C 2856.45 2032.12 2859.88 2032.5 2863.32 2032.67 L 2864.82 1812.42 L 2963.6 1812.63 L 2963.57 2032.05 L 3061.3 2032.07 L 3061.4 2115.43 L 2962.67 2115.57 L 2960.27 2443.72 L 2864.5 2443.72 C 2863.17 2340.49 2865.55 2237.23 2864.21 2134 C 2864.12 2127.6 2864.13 2121.2 2863.51 2114.83 C 2861.34 2115.05 2859.19 2115.26 2857 2115.3 C 2837.53 2115.67 2817.98 2115.65 2798.5 2115.64 C 2794.7 2115.64 2790.91 2115.46 2787.13 2115.06 C 2812.17 2149.96 2825.92 2194.12 2826.42 2237 C 2827.57 2335.62 2759.12 2421.76 2663.3 2444.53 C 2607.3 2457.83 2546.78 2450.15 2497.45 2420.09 C 2448.21 2390.08 2408.76 2333.57 2401.25 2276 C 2400.47 2270.03 2399.35 2264.01 2398.98 2258 C 2398.69 2253.23 2398.32 2248.77 2397.77 2244 C 2395.06 2264 2396.94 2291.29 2397.05 2309.5 C 2397.32 2353.71 2396.92 2397.99 2396.68 2442.2 L 2310.73 2442.28 C 2310.65 2423.85 2310.64 2405.43 2310.67 2387 C 2310.77 2325.7 2311.75 2264.29 2311.03 2203 C 2311.03 2202.99 2310.96 2199.01 2310.96 2199 C 2310.48 2173.29 2302.78 2149.48 2282 2132.97 C 2262.58 2117.54 2246.56 2114.63 2222.5 2114.31 C 2207.54 2114.11 2192.57 2113.94 2177.61 2113.96 L 2177.89 2182.88 L 2123.37 2183.04 L 2122.98 2442.1 L 2032.84 2442.1 L 2031.63 1789.76 z M 2709.51 2155.34 L 2710.38 2114.93 C 2693.42 2114.82 2676.46 2115.04 2659.5 2114.72 C 2646.48 2114.47 2633.51 2113.12 2620.5 2112.72 C 2571.77 2111.21 2529.31 2133.16 2504.26 2175.58 C 2460.89 2249.03 2499.91 2349.06 2584.86 2367.41 C 2682.28 2388.45 2767.29 2294.6 2735.36 2199.94 C 2729.65 2183.01 2719.82 2169.72 2709.51 2155.34 Z" fill="#FFFFFF"/>
+          <path d="M 1739.59 2044.99 C 1766.39 2044.27 1793.2 2043.71 1820 2044.12 C 1908.22 2045.5 1980.59 2097.78 2007.64 2182.09 C 2025.92 2239.1 2016.41 2306.86 1982.61 2356.37 C 1943.28 2413.98 1880.52 2445.53 1811 2443.97 C 1764.31 2442.93 1734.37 2429.45 1696.05 2404.19 L 1697 2575.26 L 1604.42 2575.61 L 1604.03 2058.2 L 1694.98 2058.11 L 1695.21 2120.05 L 1739.38 2120.37 L 1739.59 2044.99 z M 1741.41 2123.74 L 1741.87 2184.99 L 1695.11 2185.36 C 1694.94 2203.07 1694.9 2220.79 1695.36 2238.5 C 1696.87 2296.12 1729.76 2346.61 1787 2361.73 C 1824.36 2371.61 1864.73 2361.53 1893.14 2335.56 C 1926.39 2305.15 1940.03 2261.2 1930.49 2217.12 C 1919.25 2165.17 1875.83 2126.34 1822.5 2123.4 C 1819.67 2123.24 1816.84 2123.18 1814 2123.16 C 1789.8 2122.97 1765.6 2123.53 1741.41 2123.74 Z" fill="#FFFFFF"/>
+          <path d="M 3284.5 2028.79 C 3376.67 2028.47 3457.3 2075.83 3491.49 2163.09 C 3505.37 2198.52 3508.88 2242.78 3500.71 2280 C 3477.69 2384.98 3380.27 2451.79 3275.5 2452.12 C 3261.88 2452.17 3247.98 2451.14 3234.5 2449.13 C 3105.14 2429.87 3022.25 2298.33 3066.77 2174 C 3100.24 2080.55 3187.55 2029.14 3284.5 2028.79 z M 3281.52 2109.87 C 3208.93 2109.41 3149.61 2167.68 3148.77 2240.27 C 3147.93 2312.86 3205.88 2372.49 3278.46 2373.72 C 3351.59 2374.96 3411.78 2316.47 3412.62 2243.33 C 3413.47 2170.19 3354.66 2110.32 3281.52 2109.87 Z" fill="#FFFFFF"/>
+          <path fill="#FFFFFF" d="M 3527.77 2032.15 L 3617.16 2032.29 L 3617.34 2111.37 L 3665.94 2110.38 L 3665.72 2033.73 C 3699.39 2033.44 3755.16 2031.61 3787.5 2039 C 3867.97 2057.41 3924.19 2122.83 3925.22 2206 C 3925.71 2245.31 3925.27 2284.68 3925.14 2324 C 3925.02 2361.96 3924.33 2400.05 3924.8 2438.01 C 3924.82 2439.41 3924.7 2440.81 3924.46 2442.19 L 3837.12 2442.32 C 3837.61 2418.06 3837.6 2393.77 3837.68 2369.5 C 3837.85 2318.69 3838.75 2267.8 3838.14 2217 C 3838.11 2214.33 3838.06 2211.67 3837.98 2209 C 3837.14 2181.34 3827.18 2156.93 3805.49 2138.98 C 3783.98 2121.17 3761.88 2115.27 3734.5 2114.45 C 3712.3 2113.79 3690.09 2113.9 3667.88 2113.94 L 3668.04 2182.92 L 3616.75 2182.82 L 3615.09 2442.13 L 3526.64 2442.22 L 3527.77 2032.15 z"/>
+          <g fill="url(#photon-doc-grad)">
+            <path d="M 1257.59 1998.72 C 1267.48 1997.29 1277.51 1997.28 1287.5 1997.25 C 1313.29 1997.15 1339.17 1996.46 1364.96 1997.08 C 1365.74 1999.03 1366.53 2000.98 1367.31 2002.93 C 1413.57 2118.33 1419.06 2239.59 1372.71 2356 C 1350 2413.06 1317.82 2460.46 1275.49 2504.49 C 1201.42 2581.52 1092.88 2640.09 986.001 2650.9 C 974.466 2652.06 962.897 2652.84 951.346 2653.82 L 951.41 2555.21 C 964.649 2554.59 977.792 2552.6 990.876 2550.55 C 1077.17 2537.06 1159.15 2487.55 1215.21 2421.14 C 1304.69 2315.14 1326.36 2169.01 1275.71 2040.56 C 1270.13 2026.42 1262.13 2012.98 1257.59 1998.72 z"/>
+            <path d="M 477.097 2360.92 C 464.843 2330.46 454.094 2299.28 447.48 2267.12 C 421.771 2142.12 454.174 2011.06 529.914 1909.01 C 616.75 1792.02 743.934 1722.2 888.962 1709.77 L 889.256 1807.84 C 776.443 1819.57 674.267 1875.44 608.06 1968.51 C 573.453 2017.16 547.199 2083.29 542.099 2143 C 536.659 2206.71 544.35 2262.39 568.441 2321.64 C 574.564 2336.7 580.271 2346.62 584.453 2360.51 C 580.134 2360.8 575.829 2361.26 571.5 2361.3 C 558.336 2361.44 545.165 2361.35 532 2361.32 C 513.748 2361.27 495.315 2362.11 477.097 2360.92 z"/>
+            <path d="M 920.525 2062.95 C 989.909 2063.88 1045.26 2121.14 1043.85 2190.51 C 1042.45 2259.89 984.815 2314.85 915.451 2312.96 C 846.755 2311.1 792.439 2254.14 793.834 2185.44 C 795.228 2116.73 851.81 2062.02 920.525 2062.95 z"/>
+            <path d="M 950.984 1708.39 C 958.151 1708.83 965.333 1708.98 972.499 1709.43 C 1046.93 1714.08 1122.92 1741.34 1184.99 1782.03 C 1189.9 1785.25 1194.7 1788.62 1199.65 1791.77 L 1199.62 1879.02 C 1188.91 1879.03 1178.2 1879 1167.5 1878.87 C 1153.97 1878.71 1149.31 1877.53 1137.83 1870.27 C 1079.49 1833.42 1019.75 1811.47 950.443 1806.66 L 950.984 1708.39 z"/>
+            <path d="M 645.348 2474.04 C 654.733 2473.98 664.118 2473.79 673.501 2473.93 C 682.931 2474.07 688.657 2474.27 696.289 2479.43 C 717.158 2493.51 728.092 2502.56 752.934 2515.29 C 798.716 2538.75 840.146 2548.61 890.383 2554.88 L 890.075 2650.94 C 810.509 2643.14 741.686 2622.41 671.618 2577.65 C 662.483 2571.82 653.593 2565.62 644.54 2559.65 L 645.348 2474.04 z"/>
+            <path d="M 1231.28 1818.99 L 1381.04 1819.05 L 1381.26 1967.61 L 1230.29 1967.63 L 1231.28 1818.99 z"/>
+            <path d="M 468.716 2387.95 L 614.386 2388.03 L 614.627 2532.87 L 468.122 2532.89 L 468.716 2387.95 z"/>
+          </g>
+        </svg>
+      </a>
+      <span class="glass rounded-full px-2.5 py-0.5 text-[11px] font-mono text-white/75">DOCS • v0.1.0</span>
+    </div>
+    <div class="hidden md:flex items-center gap-1 text-[13px] text-white/70">
+      <a href="#quickstart" class="px-3 py-1.5 rounded-full hover:bg-white/5 hover:text-white transition">Quick Start</a>
+      <a href="#ides" class="px-3 py-1.5 rounded-full hover:bg-white/5 hover:text-white transition">IDEs</a>
+      <a href="#adaptive-intelligence" class="px-3 py-1.5 rounded-full hover:bg-white/5 hover:text-white transition">Engine</a>
+      <a href="#modes-and-tools" class="px-3 py-1.5 rounded-full hover:bg-white/5 hover:text-white transition">Tools &amp; MCP</a>
+      <a href="#configuration" class="px-3 py-1.5 rounded-full hover:bg-white/5 hover:text-white transition">Config</a>
+      <a href="#security" class="px-3 py-1.5 rounded-full hover:bg-white/5 hover:text-white transition">Security</a>
+    </div>
+    <div class="flex items-center gap-2">
+      <a href="/" class="text-xs font-mono text-white/70 hover:text-white px-3 py-2 transition">← Overview</a>
+      <a href="https://github.com/Rahul7177/photon/releases" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 bg-white text-black font-semibold text-[13px] px-4 py-2 rounded-full hover:bg-zinc-100 transition shrink-0">Get VSIX ↗</a>
+    </div>
+  </nav>
+</header>
+
+<main id="main" class="relative">
+  <div class="absolute inset-x-0 top-0 h-[520px] -z-10 overflow-hidden pointer-events-none" aria-hidden="true">
+    <div class="absolute inset-0 hero-orb opacity-50"></div>
+    <div class="absolute inset-0 grid-dots opacity-[0.03]"></div>
+  </div>
+
+  <div class="mx-auto max-w-[1120px] px-6 pt-28 md:pt-32 pb-20">
+    <!-- DOCS HERO -->
+    <header class="max-w-[760px]">
+      <nav aria-label="Breadcrumb" class="text-xs font-mono text-white/60 mb-3">
+        <a href="/" class="hover:text-white transition">Photon</a> <span aria-hidden="true">/</span> <span class="text-white/90">Documentation</span>
+      </nav>
+      <h1 class="font-display font-extrabold text-[36px] sm:text-[46px] tracking-[-0.035em] leading-[0.98]">Photon Technical <span class="grad-text">Documentation</span></h1>
+      <p class="mt-4 text-base leading-7 text-white/70">
+        Architecture, multi-IDE installation, local runtime tuning, built-in tools, Model Context Protocol (MCP) security, and configuration reference for Photon <code class="font-mono text-xs text-white/90">v0.1.0</code>.
+      </p>
+      <div class="mt-5 flex flex-wrap gap-2 text-xs font-mono">
+        <a href="#quickstart" class="glass rounded-full px-3 py-1.5 text-white/80 hover:text-white transition">1. Quick Start</a>
+        <a href="#ides" class="glass rounded-full px-3 py-1.5 text-white/80 hover:text-white transition">2. Supported IDEs</a>
+        <a href="#adaptive-intelligence" class="glass rounded-full px-3 py-1.5 text-white/80 hover:text-white transition">3. Adaptive Intelligence</a>
+        <a href="#modes-and-tools" class="glass rounded-full px-3 py-1.5 text-white/80 hover:text-white transition">4. Modes, 17 Tools &amp; MCP</a>
+        <a href="#providers" class="glass rounded-full px-3 py-1.5 text-white/80 hover:text-white transition">5. Runtimes &amp; Models</a>
+        <a href="#configuration" class="glass rounded-full px-3 py-1.5 text-white/80 hover:text-white transition">6. Configuration</a>
+        <a href="#security" class="glass rounded-full px-3 py-1.5 text-white/80 hover:text-white transition">7. Security &amp; Privacy</a>
+      </div>
+    </header>
+
+    <div class="mt-12 space-y-12">
+      <!-- 1. QUICK START -->
+      <section id="quickstart" class="glass rounded-[24px] p-6 md:p-8">
+        <div class="text-[11px] font-mono tracking-[0.16em] text-photonicYellow">01 • QUICK START</div>
+        <h2 class="font-display font-bold text-2xl mt-2">Up and running in two minutes</h2>
+        <div class="mt-5 grid md:grid-cols-3 gap-5 text-sm">
+          <div class="bg-black/30 rounded-2xl p-4 border border-white/5">
+            <div class="font-mono text-xs text-white/60">STEP 1 — LOCAL RUNTIME</div>
+            <div class="font-semibold text-white mt-1">Install Ollama or llama.cpp</div>
+            <p class="text-white/70 mt-2 leading-6">Install <a href="https://ollama.com" target="_blank" rel="noopener noreferrer" class="text-photonicYellow underline">Ollama</a> (or run <code class="font-mono text-xs">llama-server</code>) and pull a hardware-matched coding model:</p>
+            <pre class="mt-3 bg-black/50 rounded-xl p-3 font-mono text-xs text-white/90 overflow-x-auto"><code>ollama pull qwen2.5-coder:7b
+# Optional offline RAG index:
+ollama pull nomic-embed-text</code></pre>
+          </div>
+          <div class="bg-black/30 rounded-2xl p-4 border border-white/5">
+            <div class="font-mono text-xs text-white/60">STEP 2 — INSTALL EXTENSION</div>
+            <div class="font-semibold text-white mt-1">Load into your preferred IDE</div>
+            <p class="text-white/70 mt-2 leading-6">Download <code class="font-mono text-xs">photon-0.1.0.vsix</code> from <a href="https://github.com/Rahul7177/photon/releases" target="_blank" rel="noopener noreferrer" class="text-photonicYellow underline">GitHub Releases</a> (or Marketplace) and install via CLI or <strong class="text-white">Extensions → Install from VSIX</strong>:</p>
+            <pre class="mt-3 bg-black/50 rounded-xl p-3 font-mono text-xs text-white/90 overflow-x-auto"><code>cursor --install-extension photon-0.1.0.vsix
+antigravity-ide --install-extension photon-0.1.0.vsix
+code --install-extension photon-0.1.0.vsix</code></pre>
+          </div>
+          <div class="bg-black/30 rounded-2xl p-4 border border-white/5">
+            <div class="font-mono text-xs text-white/60">STEP 3 — ONBOARDING WIZARD</div>
+            <div class="font-semibold text-white mt-1">Profile hardware &amp; start</div>
+            <p class="text-white/70 mt-2 leading-6">Open Photon from the sidebar Activity Bar. The 2-step Setup Wizard senses your GPU/RAM, detects installed models, or connects optional BYOK cloud keys.</p>
+            <div class="mt-3 glass rounded-xl px-3 py-2 font-mono text-xs text-emerald-300">Zero account or sign-in required</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. IDE COMPATIBILITY -->
+      <section id="ides" class="glass rounded-[24px] p-6 md:p-8">
+        <div class="text-[11px] font-mono tracking-[0.16em] text-photonicYellow">02 • IDE &amp; EDITOR COMPATIBILITY</div>
+        <h2 class="font-display font-bold text-2xl mt-2">One editor-independent core, native across IDEs</h2>
+        <p class="text-sm text-white/70 mt-2 leading-6 max-w-[780px]">
+          Photon's production agent engine (<code class="font-mono text-xs text-white/90">src/core/</code>) contains <strong class="text-white">zero editor imports</strong> (enforced at build time). The host adapter targets the open Extension Host <code class="font-mono text-xs text-white/90">^1.90.0</code> specification with no Microsoft-proprietary API lock-in—feature-detecting optional host surfaces so every compatible IDE runs the full sidebar UI, checkpoints, diagnostics, encrypted <code class="font-mono text-xs text-white/90">SecretStorage</code>, and MCP tools cleanly.
+        </p>
+        <div class="mt-5 overflow-x-auto">
+          <table class="w-full text-left text-sm border-collapse">
+            <thead>
+              <tr class="border-b border-white/10 font-mono text-xs text-white/65">
+                <th class="py-3 pr-4">IDE / Environment</th>
+                <th class="py-3 pr-4">Installation Method</th>
+                <th class="py-3">Verified Capabilities</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-white/5 text-white/80">
+              <tr>
+                <td class="py-3 pr-4 font-semibold text-white">Cursor</td>
+                <td class="py-3 pr-4 font-mono text-xs text-photonicYellow">cursor --install-extension photon-0.1.0.vsix</td>
+                <td class="py-3 text-xs text-white/70">Full sidebar Webview, Agent/Plan/Chat, live diagnostics, checkpoints, MCP, OS SecretStorage</td>
+              </tr>
+              <tr>
+                <td class="py-3 pr-4 font-semibold text-white">Antigravity IDE</td>
+                <td class="py-3 pr-4 font-mono text-xs text-photonicYellow">antigravity-ide --install-extension photon-0.1.0.vsix</td>
+                <td class="py-3 text-xs text-white/70">Full sidebar Webview in Antigravity IDE (Code-OSS 1.107+), Agent/Plan/Chat, diagnostics, checkpoints, MCP, SecretStorage</td>
+              </tr>
+              <tr>
+                <td class="py-3 pr-4 font-semibold text-white">Visual Studio Code</td>
+                <td class="py-3 pr-4 font-mono text-xs text-photonicYellow">Marketplace or code --install-extension photon-0.1.0.vsix</td>
+                <td class="py-3 text-xs text-white/70">Full sidebar Webview + optional <code class="font-mono">@photon</code> native Chat Participant</td>
+              </tr>
+              <tr>
+                <td class="py-3 pr-4 font-semibold text-white">Windsurf</td>
+                <td class="py-3 pr-4 font-mono text-xs text-photonicYellow">windsurf --install-extension photon-0.1.0.vsix</td>
+                <td class="py-3 text-xs text-white/70">Full sidebar Webview, Agent/Plan/Chat, live diagnostics, checkpoints, MCP, OS SecretStorage</td>
+              </tr>
+              <tr>
+                <td class="py-3 pr-4 font-semibold text-white">VSCodium &amp; Code-OSS 1.90+</td>
+                <td class="py-3 pr-4 font-mono text-xs text-photonicYellow">codium --install-extension photon-0.1.0.vsix</td>
+                <td class="py-3 text-xs text-white/70">Works in VSCodium, Positron, Trae, and code-server without Microsoft proprietary APIs or telemetry</td>
+              </tr>
+              <tr>
+                <td class="py-3 pr-4 font-semibold text-white">Standalone Browser Workbench</td>
+                <td class="py-3 pr-4 font-mono text-xs text-photonicYellow">npm run workbench (from cloned repo; optional PHOTON_WORKSPACE_ROOT)</td>
+                <td class="py-3 text-xs text-white/70">Serves Photon's full runtime &amp; React UI at <code class="font-mono">http://localhost:4321</code> alongside Neovim, Zed, JetBrains, or CLI workflows</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 3. ADAPTIVE INTELLIGENCE -->
+      <section id="adaptive-intelligence" class="glass rounded-[24px] p-6 md:p-8">
+        <div class="text-[11px] font-mono tracking-[0.16em] text-photonicYellow">03 • ADAPTIVE INTELLIGENCE ARCHITECTURE</div>
+        <h2 class="font-display font-bold text-2xl mt-2">How Photon makes 2B–16B local models reliable</h2>
+        <div class="mt-5 grid md:grid-cols-2 gap-5 text-sm leading-6 text-white/75">
+          <div class="bg-black/30 rounded-2xl p-5 border border-white/5">
+            <h3 class="font-semibold text-white">Hardware-Truthful KV-Cache &amp; VRAM Sizing</h3>
+            <p class="mt-2">Cross-platform hardware profiling (<code class="font-mono text-xs">nvidia-smi</code>, Windows Registry <code class="font-mono text-xs">qwMemorySize</code>, macOS <code class="font-mono text-xs">system_profiler</code>, Linux DRM) measures CPU cores, Apple Silicon unified memory, free RAM, and GPU VRAM. Photon reserves a <strong class="text-white">22.5% OS/IDE RAM buffer</strong> plus <strong class="text-white">0.5 GB VRAM</strong>, computing exact model weight + KV-cache budgets from 8k to 256k before swapping can occur.</p>
+          </div>
+          <div class="bg-black/30 rounded-2xl p-5 border border-white/5">
+            <h3 class="font-semibold text-white">Inverse Cognitive Scaffolding</h3>
+            <p class="mt-2">Smaller quantized models (2B–8B) automatically receive tighter sampling temperatures, phase-pruned worked examples, and working-memory state cards. Larger local models (14B–32B+) and frontier cloud APIs receive minimal, low-overhead system prompts and parallel read-only tool execution waves.</p>
+          </div>
+          <div class="bg-black/30 rounded-2xl p-5 border border-white/5">
+            <h3 class="font-semibold text-white">Dual Tool Protocol &amp; Tolerant Parser</h3>
+            <p class="mt-2">Supports both <code class="font-mono text-xs text-photonicYellow">Photon-Block</code> (flat unescaped multiline code bodies via <code class="font-mono text-xs">TOOL_NAME</code> / <code class="font-mono text-xs">BEGIN_ARG</code>) and <strong class="text-white">&gt;40%-pruned compact native JSON schemas</strong>. The multi-dialect parser recovers fenced blocks, XML <code class="font-mono text-xs">&lt;tool_call&gt;</code>, split JSON objects, and 30+ parameter synonyms (<code class="font-mono text-xs">filepath</code> → <code class="font-mono text-xs">path</code>).</p>
+          </div>
+          <div class="bg-black/30 rounded-2xl p-5 border border-white/5">
+            <h3 class="font-semibold text-white">Live Reliability Governor &amp; Capability Passport</h3>
+            <p class="mt-2">Monitors turns across Rungs 0–4 for parse errors, tool narration leaks, duplicate calls, or compiler regressions—injecting targeted examples or switching failing native JSON models to <code class="font-mono text-xs">Photon-Block</code> mid-turn. Empirical outcomes are saved locally per <code class="font-mono text-xs">(model, quantization, runtime)</code> in the Capability Passport and calibrated via <strong class="text-white">Photon Bench v5</strong>.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. MODES, 17 TOOLS & MCP -->
+      <section id="modes-and-tools" class="glass rounded-[24px] p-6 md:p-8">
+        <div class="text-[11px] font-mono tracking-[0.16em] text-photonicYellow">04 • INTERACTION MODES, SLASH COMMANDS &amp; 17 TOOLS</div>
+        <h2 class="font-display font-bold text-2xl mt-2">Modes, checkpoints, and built-in developer tools</h2>
+        <div class="mt-4 grid md:grid-cols-3 gap-4 text-sm">
+          <div class="bg-black/30 rounded-xl p-4 border border-white/5"><span class="font-semibold text-white">Chat Mode</span> <span class="font-mono text-xs text-white/60">(100-step cap)</span><p class="text-xs text-white/70 mt-1.5 leading-5">Strictly read-only repo &amp; web inspection; outputs copyable code blocks without mutating disk.</p></div>
+          <div class="bg-black/30 rounded-xl p-4 border border-white/5"><span class="font-semibold text-white">Plan Mode</span> <span class="font-mono text-xs text-white/60">(150-step cap)</span><p class="text-xs text-white/70 mt-1.5 leading-5">Read-only exploration + 2–4 clarifying questions when ambiguous + structured Markdown blueprints.</p></div>
+          <div class="bg-black/30 rounded-xl p-4 border border-white/5"><span class="font-semibold text-white">Agent Mode</span> <span class="font-mono text-xs text-amber-300">(200-step cap)</span><p class="text-xs text-white/70 mt-1.5 leading-5">Approval-gated multi-file creation/edits, terminal commands, live IDE diagnostics, and MCP tools.</p></div>
+        </div>
+
+        <div class="mt-5 bg-black/30 rounded-2xl p-4 border border-white/5 text-xs font-mono text-white/80 flex flex-wrap gap-x-6 gap-y-2">
+          <span><strong class="text-photonicYellow">/revert</strong> — interactive Checkpoint Revert Modal</span>
+          <span><strong class="text-photonicYellow">/revert &lt;n&gt;</strong> — jump to Checkpoint #n</span>
+          <span><strong class="text-photonicYellow">/rewind</strong> — undo latest mutating turn &amp; restore prompt</span>
+          <span><strong class="text-photonicYellow">/compact [focus]</strong> — compact history (auto-runs at 75%)</span>
+        </div>
+
+        <div class="mt-6 overflow-x-auto">
+          <table class="w-full text-left text-sm border-collapse">
+            <thead>
+              <tr class="border-b border-white/10 font-mono text-xs text-white/65">
+                <th class="py-2.5 pr-4">Category</th>
+                <th class="py-2.5 pr-4">Built-in Tools (17 Total)</th>
+                <th class="py-2.5">Safety &amp; Engineering Guarantees</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-white/5 text-xs text-white/75 leading-5">
+              <tr>
+                <td class="py-3 pr-4 font-semibold text-white">Files (5)</td>
+                <td class="py-3 pr-4 font-mono text-photonicYellow">read_file, edit_file, write_file, append_file, move_path</td>
+                <td class="py-3">Line-sliced reads, CRLF &amp; UTF-8 BOM preservation, binary NUL rejection, lazy pre-mutation snapshots (<code class="font-mono">≤2 MB</code>/file, <code class="font-mono">50 MB</code> cap).</td>
+              </tr>
+              <tr>
+                <td class="py-3 pr-4 font-semibold text-white">Search &amp; Outline (4)</td>
+                <td class="py-3 pr-4 font-mono text-photonicYellow">list_dir, find_files, search_code, code_outline</td>
+                <td class="py-3">Auto-ignores <code class="font-mono">node_modules</code>/<code class="font-mono">dist</code>/<code class="font-mono">.git</code>; extracts top-level functions, classes, interfaces, and types.</td>
+              </tr>
+              <tr>
+                <td class="py-3 pr-4 font-semibold text-white">Verify &amp; Shell (2)</td>
+                <td class="py-3 pr-4 font-mono text-photonicYellow">get_diagnostics, run_command</td>
+                <td class="py-3">Reads live IDE compiler/linter errors; scans shell commands for chaining, Base64/caret obfuscation, and destructive flags.</td>
+              </tr>
+              <tr>
+                <td class="py-3 pr-4 font-semibold text-white">Memory &amp; Flow (4)</td>
+                <td class="py-3 pr-4 font-mono text-photonicYellow">query_project_context, update_project_context, todo_write, think</td>
+                <td class="py-3">Maintains cross-turn symbol summaries, architectural decisions, structured checklists, and compact-model reasoning scratchpads.</td>
+              </tr>
+              <tr>
+                <td class="py-3 pr-4 font-semibold text-white">Live Web (2)</td>
+                <td class="py-3 pr-4 font-mono text-photonicYellow">web_search, web_fetch</td>
+                <td class="py-3">DuckDuckGo &amp; Google search; HTTPS page extraction with DNS-pinned SSRF protection across every redirect hop.</td>
+              </tr>
+              <tr>
+                <td class="py-3 pr-4 font-semibold text-white">MCP Servers</td>
+                <td class="py-3 pr-4 font-mono text-photonicYellow">.vscode/mcp.json (stdio, http, sse)</td>
+                <td class="py-3">Sanitized subprocess env allowlists, DNS-pinned remote transports, and SHA-256 config trust fingerprinting.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 5. RUNTIMES, MODELS & HYBRID -->
+      <section id="providers" class="glass rounded-[24px] p-6 md:p-8">
+        <div class="text-[11px] font-mono tracking-[0.16em] text-photonicYellow">05 • RUNTIMES, HARDWARE SIZING &amp; BYOK CLOUD</div>
+        <h2 class="font-display font-bold text-2xl mt-2">Recommended local models by GPU &amp; Cloud BYOK</h2>
+        <div class="mt-5 grid lg:grid-cols-2 gap-6 text-sm">
+          <div>
+            <h3 class="font-semibold text-white">Hardware-Matched Local Model Guide</h3>
+            <div class="mt-3 space-y-2 text-xs font-mono">
+              <div class="bg-black/30 rounded-xl p-3 border border-white/5 flex justify-between gap-2"><span class="text-white/70">4 GB VRAM / CPU Laptop</span><span class="text-photonicYellow">qwen2.5-coder:3b · phi4-mini</span></div>
+              <div class="bg-black/30 rounded-xl p-3 border border-white/5 flex justify-between gap-2"><span class="text-white/70">4–6 GB VRAM (Vision + Reason)</span><span class="text-photonicYellow">gemma4:e4b</span></div>
+              <div class="bg-black/30 rounded-xl p-3 border border-white/5 flex justify-between gap-2"><span class="text-white/70">6–8 GB VRAM (Sweet Spot)</span><span class="text-emerald-300">qwen2.5-coder:7b</span></div>
+              <div class="bg-black/30 rounded-xl p-3 border border-white/5 flex justify-between gap-2"><span class="text-white/70">12–16+ GB / Apple Silicon</span><span class="text-photonicYellow">qwen2.5-coder:14b · qwen3 · deepseek-r1</span></div>
+              <div class="bg-black/30 rounded-xl p-3 border border-white/5 flex justify-between gap-2"><span class="text-white/70">Offline Semantic RAG Index</span><span class="text-white/90">nomic-embed-text</span></div>
+            </div>
+            <p class="text-xs text-white/65 mt-3 leading-5">
+              <strong class="text-white">Local Runtimes:</strong> Ollama (<code class="font-mono">localhost:11434</code>) and managed <code class="font-mono">llama-server</code> (<code class="font-mono">localhost:8080</code> with automatic <code class="font-mono">-c</code>, <code class="font-mono">-ngl</code>, <code class="font-mono">--fit</code>, <code class="font-mono">-fa</code>, <code class="font-mono">-ctk</code>, <code class="font-mono">-ctv</code> tuning), plus LM Studio and vLLM detection.
+            </p>
+          </div>
+          <div>
+            <h3 class="font-semibold text-white">Direct BYOK Cloud &amp; Opt-in Hybrid Mode</h3>
+            <p class="text-xs text-white/70 mt-2 leading-6">
+              Connect direct API keys for <strong class="text-white">Anthropic Claude</strong> (with ephemeral system/tool prompt caching), <strong class="text-white">OpenAI</strong>, <strong class="text-white">Google Gemini</strong>, <strong class="text-white">NVIDIA NIM</strong>, <strong class="text-white">OpenRouter</strong>, <strong class="text-white">OpenCode Zen</strong>, <strong class="text-white">Blackbox AI</strong>, or custom OpenAI-compatible servers (Groq, DeepSeek, Mistral, Together, xAI).
+            </p>
+            <div class="mt-3 bg-black/30 rounded-xl p-4 border border-white/5 text-xs text-white/75 leading-5">
+              <div class="font-mono text-photonicYellow">OPT-IN HYBRID WORKFLOW (OFF BY DEFAULT)</div>
+              <p class="mt-1">Enabling <code class="font-mono">photon.adaptive.hybridPlanExecute</code> sends only your task prompt and up to <code class="font-mono">2,800</code> characters of project outline (file paths and symbol names—never file contents) to your enabled Cloud model to draft a step plan, then executes all file reads and edits locally on your GPU at $0.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. CONFIGURATION -->
+      <section id="configuration" class="glass rounded-[24px] p-6 md:p-8">
+        <div class="text-[11px] font-mono tracking-[0.16em] text-photonicYellow">06 • CONFIGURATION REFERENCE</div>
+        <h2 class="font-display font-bold text-2xl mt-2">Core settings &amp; team project config</h2>
+        <p class="text-sm text-white/70 mt-2">Configure via Photon's in-app Settings panel, your IDE settings (<code class="font-mono text-xs">photon.*</code>), or check shared model defaults into <code class="font-mono text-xs text-photonicYellow">.photon/config.json</code> (<code class="font-mono text-xs">autoApprove</code> in repository configs is ignored by design).</p>
+        <div class="mt-5 overflow-x-auto">
+          <table class="w-full text-left text-xs border-collapse">
+            <thead>
+              <tr class="border-b border-white/10 font-mono text-white/65">
+                <th class="py-2.5 pr-4">Setting</th>
+                <th class="py-2.5 pr-4">Default</th>
+                <th class="py-2.5">Purpose</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-white/5 text-white/75">
+              <tr><td class="py-2.5 pr-4 font-mono text-photonicYellow">photon.interfaceMode</td><td class="py-2.5 pr-4 font-mono">"local"</td><td class="py-2.5">Active execution engine: <code class="font-mono">"local"</code> (offline) or <code class="font-mono">"cloud"</code> (direct BYOK).</td></tr>
+              <tr><td class="py-2.5 pr-4 font-mono text-photonicYellow">photon.defaultMode</td><td class="py-2.5 pr-4 font-mono">"chat"</td><td class="py-2.5">Default workflow mode (<code class="font-mono">"chat"</code>, <code class="font-mono">"plan"</code>, <code class="font-mono">"agent"</code>).</td></tr>
+              <tr><td class="py-2.5 pr-4 font-mono text-photonicYellow">photon.adaptive.enabled</td><td class="py-2.5 pr-4 font-mono">true</td><td class="py-2.5">Auto-tune context ceiling, scaffolding level, and tool protocol to hardware + model.</td></tr>
+              <tr><td class="py-2.5 pr-4 font-mono text-photonicYellow">photon.intelligence.level</td><td class="py-2.5 pr-4 font-mono">"auto"</td><td class="py-2.5">Scaffolding preset (<code class="font-mono">"auto"</code>, <code class="font-mono">"max"</code>, <code class="font-mono">"high"</code>, <code class="font-mono">"medium"</code>, <code class="font-mono">"low"</code>).</td></tr>
+              <tr><td class="py-2.5 pr-4 font-mono text-photonicYellow">photon.tools.autoApprove</td><td class="py-2.5 pr-4 font-mono">false</td><td class="py-2.5">Prompt before side effects when <code class="font-mono">false</code>; destructive terminal commands always require confirmation.</td></tr>
+              <tr><td class="py-2.5 pr-4 font-mono text-photonicYellow">photon.ollama.keepAlive</td><td class="py-2.5 pr-4 font-mono">"-1"</td><td class="py-2.5">VRAM residency duration (<code class="font-mono">"-1"</code> resident, <code class="font-mono">"30m"</code>, <code class="font-mono">"2h"</code>, or <code class="font-mono">""</code> server default).</td></tr>
+              <tr><td class="py-2.5 pr-4 font-mono text-photonicYellow">photon.index.enabled</td><td class="py-2.5 pr-4 font-mono">false</td><td class="py-2.5">Enable 100% offline workspace vector indexing via <code class="font-mono">photon.index.embeddingModel</code>.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 7. SECURITY & PRIVACY -->
+      <section id="security" class="glass rounded-[24px] p-6 md:p-8">
+        <div class="text-[11px] font-mono tracking-[0.16em] text-photonicYellow">07 • PRIVACY, SECURITY &amp; DATA ISOLATION</div>
+        <h2 class="font-display font-bold text-2xl mt-2">Zero silent cloud escalation &amp; workspace containment</h2>
+        <div class="mt-4 grid md:grid-cols-2 gap-4 text-sm text-white/75 leading-6">
+          <div class="bg-black/30 rounded-xl p-4 border border-white/5"><strong class="text-white">Strict Engine Isolation:</strong> Local mode runs 100% on-device. Cloud mode connects directly from your machine to your enabled provider with zero proxy servers and zero silent Local-to-Cloud fallback.</div>
+          <div class="bg-black/30 rounded-xl p-4 border border-white/5"><strong class="text-white">Workspace Path Containment:</strong> <code class="font-mono text-xs">resolveInWorkspace</code> blocks <code class="font-mono text-xs">..</code> traversal, Windows UNC/cross-drive escapes, and symlinks resolving outside your workspace root.</div>
+          <div class="bg-black/30 rounded-xl p-4 border border-white/5"><strong class="text-white">Terminal &amp; Destructive Locks:</strong> Commands are inspected for shell chaining, encoded obfuscation, privilege escalation, and destructive actions (<code class="font-mono text-xs">rm -rf</code>, <code class="font-mono text-xs">git reset --hard</code>), disabling <code class="font-mono text-xs">Always allow</code> on high-risk operations.</div>
+          <div class="bg-black/30 rounded-xl p-4 border border-white/5"><strong class="text-white">SSRF &amp; Secret Scrubbing:</strong> Remote fetches and MCP transports pin DNS resolution to block localhost/RFC1918 private IPs across redirects; API keys stay in OS/editor <code class="font-mono text-xs">SecretStorage</code> and are redacted from logs.</div>
+        </div>
+      </section>
+    </div>
+  </div>
+</main>
+
+<footer class="border-t border-white/5 py-8">
+  <div class="mx-auto max-w-[1120px] px-6 flex flex-wrap items-center justify-between gap-4 text-xs font-mono text-white/65">
+    <span>© 2026 Photon • MIT License • <a href="/" class="hover:text-white transition">getphoton.in</a></span>
+    <div class="flex flex-wrap items-center gap-3">
+      <a href="/" class="hover:text-white transition">Home</a>
+      <a href="https://github.com/Rahul7177/photon" target="_blank" rel="noopener noreferrer" class="hover:text-white transition">GitHub</a>
+      <a href="/llms.txt" class="hover:text-white transition">llms.txt</a>
+      <a href="/llms-full.txt" class="hover:text-white transition">llms-full.txt</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+const isTouchDevice = window.matchMedia('(pointer: coarse)').matches || 'ontouchstart' in window;
+const progress = document.getElementById('progress');
+const spotlight = document.getElementById('spotlight');
+const siteHeader = document.getElementById('siteHeader');
+const nav = document.getElementById('mainNav');
+let ticking = false;
+function onScroll() {
+  const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+  const scrolled = docHeight > 0 ? (window.scrollY / docHeight) * 100 : 0;
+  if (progress) progress.style.width = scrolled + '%';
+  const isScrolled = window.scrollY > 24;
+  if (siteHeader) siteHeader.classList.toggle('header-scrolled', isScrolled);
+  if (nav) nav.classList.toggle('nav-scrolled', isScrolled);
+}
+window.addEventListener('scroll', () => {
+  if (!ticking) {
+    requestAnimationFrame(() => { onScroll(); ticking = false; });
+    ticking = true;
+  }
+}, { passive: true });
+onScroll();
+if (!isTouchDevice) {
+  let mouseTicking = false;
+  let mx = 0, my = 0;
+  window.addEventListener('mousemove', e => {
+    mx = e.clientX;
+    my = e.clientY;
+    if (!mouseTicking) {
+      requestAnimationFrame(() => {
+        document.documentElement.style.setProperty('--mx', mx + 'px');
+        document.documentElement.style.setProperty('--my', my + 'px');
+        if (spotlight) {
+          spotlight.style.setProperty('--mx', mx + 'px');
+          spotlight.style.setProperty('--my', my + 'px');
+        }
+        mouseTicking = false;
+      });
+      mouseTicking = true;
+    }
+  }, { passive: true });
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://getphoton.in/docs/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Photon",
+          "item": "https://getphoton.in/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Documentation",
+          "item": "https://getphoton.in/docs/"
+        }
+      ]
+    },
+    {
+      "@type": "TechArticle",
+      "@id": "https://getphoton.in/docs/#article",
+      "headline": "Photon Technical Documentation — Multi-IDE Setup, Adaptive Intelligence & Configuration",
+      "description": "Official technical reference for Photon: install across Cursor, Google Antigravity, VS Code, Windsurf, VSCodium, or standalone Browser Workbench, configure Ollama and llama.cpp, and inspect all 17 built-in tools and MCP security.",
+      "url": "https://getphoton.in/docs/",
+      "dateModified": "2026-12-02",
+      "inLanguage": "en-US",
+      "author": { "@id": "https://getphoton.in/#organization" },
+      "publisher": { "@id": "https://getphoton.in/#organization" },
+      "about": { "@id": "https://getphoton.in/#software" }
+    }
+  ]
+}
+</script>
+</body>
+</html>
