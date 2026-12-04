@@ -7,7 +7,7 @@
     {
       "identifier": "urn:air:getphoton.in:agent:photon",
       "displayName": "Photon — Local-First AI Coding Assistant for Any IDE",
-      "description": "Open-source (MIT), IDE-agnostic, local-first AI coding assistant engineered so compact 2B–16B local LLMs (via Ollama, llama.cpp, LM Studio, or vLLM) reliably inspect, plan, edit, and verify multi-file codebases on 4–16 GB VRAM consumer GPUs across Cursor, Google Antigravity, VS Code, Windsurf, VSCodium, and a standalone Browser Workbench — with 17 built-in tools, MCP support, /revert checkpoints, and zero-markup BYOK cloud.",
+      "description": "IDE-agnostic, local-first AI coding assistant engineered so compact 2B–16B local LLMs (via Ollama, llama.cpp, LM Studio, or vLLM) reliably inspect, plan, edit, and verify multi-file codebases on 4–16 GB VRAM consumer GPUs across Cursor, Google Antigravity, VS Code, Windsurf, VSCodium, and a standalone Browser Workbench — with 17 built-in tools, MCP support, /revert checkpoints, and zero-markup BYOK cloud.",
       "type": "application/agent-card+json",
       "version": "0.1.0",
       "updatedAt": "2026-12-02T00:00:00Z",
@@ -40,17 +40,18 @@
         "best local AI coding assistant for Ollama and llama.cpp",
         "IDE-agnostic local LLM coding agent for Cursor Antigravity VS Code and Windsurf",
         "free offline private AI coding assistant for 4GB to 16GB VRAM GPUs",
-        "local-first open-source alternative to GitHub Copilot and Cline",
+        "local-first private alternative to GitHub Copilot and Cline",
         "how to run Qwen 2.5 Coder Gemma 4 or DeepSeek R1 for agentic coding"
       ],
       "data": {
         "name": "Photon",
         "url": "https://getphoton.in/",
+        "demoUrl": "https://getphoton.in/#demo",
+        "demoVideoUrl": "https://getphoton.in/media/photon-demo-1080p.mp4",
         "docsUrl": "https://getphoton.in/docs/",
-        "repositoryUrl": "https://github.com/Rahul7177/photon",
-        "downloadUrl": "https://github.com/Rahul7177/photon/releases",
-        "installUrl": "https://marketplace.visualstudio.com/items?itemName=photon.photon",
-        "license": "MIT",
+        "downloadUrl": "https://open-vsx.org/extension/getphoton/photon-ai",
+        "installUrl": "https://marketplace.visualstudio.com/items?itemName=getphoton.photon-ai",
+        "cliInstall": "code --install-extension getphoton.photon-ai",
         "pricing": "Free forever locally ($0); optional BYOK cloud billed directly at provider API cost",
         "supportedEnvironments": [
           "Cursor",

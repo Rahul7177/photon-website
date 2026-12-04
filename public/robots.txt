@@ -3,6 +3,7 @@
 
 User-agent: *
 Allow: /
+Disallow: /media/marketplace/
 
 # Major Search Engines
 User-agent: Googlebot

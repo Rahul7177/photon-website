@@ -15,7 +15,7 @@ export default {
       fontFamily: {
         display: ['Bricolage Grotesque', 'Bricolage Fallback', 'system-ui', 'sans-serif'],
         sans: ['Instrument Sans', 'Instrument Fallback', 'system-ui', 'sans-serif'],
-        mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'Consolas', 'monospace'],
+        mono: ['JetBrains Mono', 'JetBrains Fallback', 'ui-monospace', 'SFMono-Regular', 'Consolas', 'monospace'],
         brand: ['Manrope', 'Instrument Sans', 'system-ui', 'sans-serif'],
       },
     },
